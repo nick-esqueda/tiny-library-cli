@@ -1,0 +1,65 @@
+//
+// Created by Nick Esqueda on 8/24/25.
+//
+
+#include "UserInterface.h"
+
+#include <iostream>
+
+void UserInterface::start() {
+  library.load_books();
+  int option;
+
+  while (true) {
+    print_menu();
+    std::cout << "\nEnter a menu option: ";
+    std::cin >> option;
+
+    switch (option) {
+    case 1:
+      handle_search();
+      break;
+    case 2:
+      break;
+    case 3:
+      break;
+    case 4:
+      break;
+    case 5:
+      break;
+    case 6:
+      std::cout << "Goodbye!\n";
+      return;
+    default:
+      std::cout << "Please choose a valid option.\n";
+    }
+  }
+}
+
+void UserInterface::print_menu() {
+  std::cout << "\nMain menu:\n";
+  std::cout << "1. Search books by title" << std::endl;
+  std::cout << "2. See all books" << std::endl;
+  std::cout << "3. Borrow book" << std::endl;
+  std::cout << "4. Return book" << std::endl;
+  std::cout << "5. Add book to library" << std::endl;
+  std::cout << "6. Exit" << std::endl;
+}
+
+void UserInterface::handle_search() {
+  std::string query;
+  std::cout << "Enter a title to search: ";
+
+  std::cin.ignore();
+  std::getline(std::cin, query);
+
+  const auto book = library.search_by_title(query);
+
+  if (book.has_value()) {
+    std::cout << "Found book: ";
+    std::cout << book->toString() << std::endl;
+  } else {
+    std::cout << "Couldn't find that book. Try again?" << std::endl;
+    handle_search();
+  }
+}

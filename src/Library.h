@@ -1,0 +1,25 @@
+//
+// Created by Nick Esqueda on 8/23/25.
+//
+
+#ifndef LIBRARY_H
+#define LIBRARY_H
+#include "Book.h"
+
+#include <fstream>
+
+#include <vector>
+
+class Library {
+  std::vector<Book> books;
+
+public:
+  [[nodiscard]] std::optional<Book>
+  search_by_title(const std::string &query) const;
+
+  void load_books();
+
+  void list_books() const;
+};
+
+#endif // LIBRARY_H

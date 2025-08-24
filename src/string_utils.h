@@ -9,4 +9,6 @@
 std::vector<std::string> split_string(const std::string &str,
                                       char delimiter = ',');
 
+bool parse_boolean(const std::string &str);
+
 #endif // STRING_UTILS_H

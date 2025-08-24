@@ -9,4 +9,8 @@ add_executable(tiny_library src/main.cpp
         src/file_utils.cpp
         src/file_utils.h
         src/string_utils.cpp
-        src/string_utils.h)
+        src/string_utils.h
+        src/Library.cpp
+        src/Library.h
+        src/UserInterface.cpp
+        src/UserInterface.h)
