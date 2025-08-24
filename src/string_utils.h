@@ -6,6 +6,7 @@
 #define STRING_UTILS_H
 #include <vector>
 
-std::vector<std::string> split_string(const std::string &str, char delimiter);
+std::vector<std::string> split_string(const std::string &str,
+                                      char delimiter = ',');
 
 #endif // STRING_UTILS_H

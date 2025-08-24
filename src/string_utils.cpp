@@ -8,7 +8,7 @@
 #include <vector>
 
 std::vector<std::string> split_string(const std::string &str,
-                                      const char delimiter = ',') {
+                                      const char delimiter) {
   std::vector<std::string> parts;
   std::stringstream stream(str);
   std::string part;

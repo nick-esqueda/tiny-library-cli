@@ -6,24 +6,22 @@
 #define BOOK_H
 #include <string>
 
-
 class Book {
-  std::string m_title;
-  std::string m_author;
   bool m_is_borrowed;
 
 public:
-  Book();
+  const std::string m_title;
+  const std::string m_author;
 
-  Book(const std::string &&m_title, const std::string &&m_author, bool m_is_borrowed);
+  Book(std::string m_title, std::string m_author, bool m_is_borrowed);
 
   void borrow();
 
-  void returnBook();
+  void return_book();
 
   [[nodiscard]] bool is_borrowed() const;
 
   [[nodiscard]] std::string toString() const;
 };
 
-#endif //BOOK_H
+#endif // BOOK_H
