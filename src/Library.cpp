@@ -37,8 +37,4 @@ void Library::load_books() {
   file.close();
 }
 
-void Library::list_books() const {
-  for (const Book &book : books) {
-    std::cout << book.to_string() << std::endl;
-  }
-}
+const std::vector<Book> &Library::get_books() const { return books; }

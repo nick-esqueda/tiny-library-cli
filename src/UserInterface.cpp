@@ -22,6 +22,7 @@ void UserInterface::start() {
       handle_search();
       break;
     case 2:
+      list_books();
       break;
     case 3:
       break;
@@ -71,4 +72,17 @@ void UserInterface::handle_search() const {
       retry = parse_boolean(response);
     }
   }
+}
+
+void UserInterface::list_books() const {
+  std::cout << "\n#### Library Books ####\n";
+  for (const Book &book : library.get_books()) {
+    std::cout << book.to_string() << std::endl;
+  }
+  std::cout << "#######################\n";
+
+  std::cout << "\nPress enter for main menu...";
+  std::string _;
+  std::cin.ignore();
+  std::getline(std::cin, _);
 }

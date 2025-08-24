@@ -19,7 +19,7 @@ public:
 
   void load_books();
 
-  void list_books() const;
+  [[nodiscard]] const std::vector<Book> &get_books() const;
 };
 
 #endif // LIBRARY_H

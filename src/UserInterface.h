@@ -15,6 +15,8 @@ public:
   static void print_menu();
 
   void handle_search() const;
+
+  void list_books() const;
 };
 
 #endif // USERINTERFACE_H
