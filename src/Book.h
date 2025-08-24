@@ -21,7 +21,7 @@ public:
 
   [[nodiscard]] bool is_borrowed() const;
 
-  [[nodiscard]] std::string toString() const;
+  [[nodiscard]] std::string to_string() const;
 };
 
 #endif // BOOK_H

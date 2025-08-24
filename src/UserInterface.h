@@ -14,7 +14,7 @@ public:
 
   static void print_menu();
 
-  void handle_search();
+  void handle_search() const;
 };
 
 #endif // USERINTERFACE_H

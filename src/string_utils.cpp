@@ -22,6 +22,12 @@ std::vector<std::string> split_string(const std::string &str,
 }
 
 bool parse_boolean(const std::string &str) {
+  if (str.starts_with("y") || str.starts_with("Y")) {
+    return true;
+  }
+  if (str.starts_with("n") || str.starts_with("N")) {
+    return false;
+  }
   std::istringstream string_stream(str);
   bool b;
   string_stream >> std::boolalpha >> b;

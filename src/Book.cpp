@@ -24,7 +24,7 @@ void Book::return_book() {
   m_is_borrowed = false;
 }
 
-std::string Book::toString() const {
+std::string Book::to_string() const {
   return "Book(title='" + m_title + "', author='" + m_author +
          "', is_borrowed=" + std::to_string(m_is_borrowed) + ")";
 }

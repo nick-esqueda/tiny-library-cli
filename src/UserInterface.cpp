@@ -4,6 +4,8 @@
 
 #include "UserInterface.h"
 
+#include "string_utils.h"
+
 #include <iostream>
 
 void UserInterface::start() {
@@ -46,20 +48,27 @@ void UserInterface::print_menu() {
   std::cout << "6. Exit" << std::endl;
 }
 
-void UserInterface::handle_search() {
-  std::string query;
-  std::cout << "Enter a title to search: ";
-
+void UserInterface::handle_search() const {
   std::cin.ignore();
-  std::getline(std::cin, query);
+  bool retry(true);
 
-  const auto book = library.search_by_title(query);
+  while (retry) {
+    std::string query;
+    std::cout << "Enter a title to search: ";
+    std::getline(std::cin, query);
 
-  if (book.has_value()) {
-    std::cout << "Found book: ";
-    std::cout << book->toString() << std::endl;
-  } else {
-    std::cout << "Couldn't find that book. Try again?" << std::endl;
-    handle_search();
+    const auto book = library.search_by_title(query);
+
+    if (book.has_value()) {
+      std::cout << "Found book: ";
+      std::cout << book->to_string() << std::endl;
+    } else {
+      std::string response;
+      std::cout << "Couldn't find '" << query << "'. Search again? (Y/n): ";
+      std::getline(std::cin, response);
+
+      response = response.empty() ? "y" : response; // Default to "y"
+      retry = parse_boolean(response);
+    }
   }
 }

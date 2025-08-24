@@ -8,6 +8,7 @@
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <valarray>
 
 [[nodiscard]] std::optional<Book>
 Library::search_by_title(const std::string &query) const {
@@ -38,6 +39,6 @@ void Library::load_books() {
 
 void Library::list_books() const {
   for (const Book &book : books) {
-    std::cout << book.toString() << std::endl;
+    std::cout << book.to_string() << std::endl;
   }
 }
