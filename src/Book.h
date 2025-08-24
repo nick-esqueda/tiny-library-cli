@@ -10,10 +10,11 @@ class Book {
   bool m_is_borrowed;
 
 public:
+  const int m_id;
   const std::string m_title;
   const std::string m_author;
 
-  Book(std::string m_title, std::string m_author, bool m_is_borrowed);
+  Book(int id, std::string title, std::string author, bool is_borrowed = false);
 
   void borrow();
 

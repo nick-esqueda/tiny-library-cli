@@ -4,9 +4,11 @@
 
 #include "Book.h"
 
-Book::Book(const std::string m_title, const std::string m_author,
-           const bool m_is_borrowed)
-    : m_is_borrowed(m_is_borrowed), m_title(m_title), m_author(m_author) {}
+#include <format>
+
+Book::Book(const int id, const std::string title, const std::string author,
+           const bool is_borrowed)
+    : m_is_borrowed(is_borrowed), m_id(id), m_title(title), m_author(author) {}
 
 bool Book::is_borrowed() const { return m_is_borrowed; }
 
@@ -25,6 +27,6 @@ void Book::return_book() {
 }
 
 std::string Book::to_string() const {
-  return "Book(title='" + m_title + "', author='" + m_author +
-         "', is_borrowed=" + std::to_string(m_is_borrowed) + ")";
+  return std::format("Book(id={}, title='{}', author='{}', is_borrowed={})",
+                     m_id, m_title, m_author, m_is_borrowed);
 }

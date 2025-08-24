@@ -3,7 +3,6 @@
 //
 
 #include "Library.h"
-
 #include "string_utils.h"
 #include <fstream>
 #include <iostream>
@@ -30,7 +29,13 @@ void Library::load_books() {
   std::string line;
   while (std::getline(file, line)) {
     std::vector<std::string> book_data = split_string(line);
-    Book book(book_data.at(0), book_data.at(1), parse_boolean(book_data[2]));
+
+    const int id = std::stoi(book_data.at(0));
+    const std::string &title = book_data.at(1);
+    const std::string &author = book_data.at(2);
+    const bool is_borrowed = parse_boolean(book_data.at(3));
+
+    Book book(id, title, author, is_borrowed);
     books.push_back(book);
   }
 
