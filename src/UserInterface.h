@@ -17,6 +17,8 @@ public:
   void handle_search() const;
 
   void list_books() const;
+
+  void add_book();
 };
 
 #endif // USERINTERFACE_H

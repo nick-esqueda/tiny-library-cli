@@ -8,6 +8,8 @@
 #include <iostream>
 #include <valarray>
 
+const std::vector<Book> &Library::get_books() const { return books; }
+
 [[nodiscard]] std::optional<Book>
 Library::search_by_title(const std::string &query) const {
   for (const Book &book : books) {
@@ -40,4 +42,8 @@ void Library::load_books() {
   });
 }
 
-const std::vector<Book> &Library::get_books() const { return books; }
+void Library::add_book(const std::string &title, const std::string &author) {
+  const Book last_book = books.at(books.size() - 1);
+  const int id = last_book.m_id + 1;
+  books.emplace_back(id, title, author, false);
+}

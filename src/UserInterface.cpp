@@ -16,6 +16,7 @@ void UserInterface::start() {
     print_menu();
     std::cout << "\nEnter a menu option: ";
     std::cin >> option;
+    std::cin.ignore();
 
     switch (option) {
     case 1:
@@ -29,6 +30,7 @@ void UserInterface::start() {
     case 4:
       break;
     case 5:
+      add_book();
       break;
     case 6:
       std::cout << "Goodbye!\n";
@@ -37,6 +39,12 @@ void UserInterface::start() {
       std::cout << "Please choose a valid option.\n";
     }
   }
+}
+
+void initiate_main_menu() {
+  std::cout << "\nPress enter for main menu...";
+  std::string _;
+  std::getline(std::cin, _);
 }
 
 void UserInterface::print_menu() {
@@ -50,7 +58,6 @@ void UserInterface::print_menu() {
 }
 
 void UserInterface::handle_search() const {
-  std::cin.ignore();
   bool retry(true);
 
   while (retry) {
@@ -72,6 +79,8 @@ void UserInterface::handle_search() const {
       retry = parse_boolean(response);
     }
   }
+
+  initiate_main_menu();
 }
 
 void UserInterface::list_books() const {
@@ -80,9 +89,36 @@ void UserInterface::list_books() const {
     std::cout << book.to_string() << std::endl;
   }
   std::cout << "#######################\n";
+  initiate_main_menu();
+}
 
-  std::cout << "\nPress enter for main menu...";
-  std::string _;
-  std::cin.ignore();
-  std::getline(std::cin, _);
+void UserInterface::add_book() {
+  std::cout << "\n#### Add a Book ####\n";
+  std::cout << "Please enter the following book details to add it to the "
+               "library.\n\n";
+
+  bool add_more = true;
+  while (add_more) {
+    std::string title;
+    std::cout << "Title: ";
+    std::getline(std::cin, title);
+
+    std::string author;
+    std::cout << "Author: ";
+    std::getline(std::cin, author);
+
+    library.add_book(title, author);
+
+    std::cout << "\nBook added successfully!\n";
+    std::cout << "\nAdd another one? (y/N): ";
+
+    std::string response;
+    std::getline(std::cin, response);
+    response = response.empty() ? "n" : response; // Default to "n"
+
+    add_more = parse_boolean(response);
+  }
+
+  std::cout << "\n####################\n";
+  initiate_main_menu();
 }

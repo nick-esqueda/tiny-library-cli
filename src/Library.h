@@ -22,6 +22,8 @@ public:
   void load_books();
 
   [[nodiscard]] const std::vector<Book> &get_books() const;
+
+  void add_book(const std::string &title, const std::string &author);
 };
 
 #endif // LIBRARY_H
