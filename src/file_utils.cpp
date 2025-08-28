@@ -51,3 +51,18 @@ std::string search_in_file(const std::string &query) {
 
   return "Not found";
 }
+
+void for_each_file_line(const std::function<void(std::string)> &fn) {
+  std::ifstream file("../test.csv");
+
+  if (!file.is_open()) {
+    throw std::runtime_error("Error: Could not open file");
+  }
+
+  std::string line;
+  while (std::getline(file, line)) {
+    fn(line);
+  }
+
+  file.close();
+}
