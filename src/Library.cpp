@@ -3,6 +3,7 @@
 //
 
 #include "Library.h"
+#include "BorrowStatus.h"
 #include "file_utils.h"
 #include "string_utils.h"
 #include <iostream>
@@ -20,13 +21,9 @@ Library::search_by_title(const std::string &query) const {
   return std::nullopt;
 }
 
-[[nodiscard]] std::optional<Book> Library::search_by_id(const int id) const {
-  for (const Book &book : books) {
-    if (book.m_id == id) {
-      return book;
-    }
-  }
-  return std::nullopt;
+[[nodiscard]] std::vector<Book>::iterator Library::search_by_id(const int id) {
+  return std::find_if(books.begin(), books.end(),
+                      [id](const Book &book) { return book.m_id == id; });
 }
 
 void Library::load_books() {
@@ -46,4 +43,23 @@ void Library::add_book(const std::string &title, const std::string &author) {
   const Book last_book = books.at(books.size() - 1);
   const int id = last_book.m_id + 1;
   books.emplace_back(id, title, author, false);
+}
+
+BorrowStatus Library::borrow_book(const int id) {
+  const auto book_iter = search_by_id(id);
+
+  if (book_iter == books.end()) {
+    return BorrowStatus::NOT_FOUND;
+  }
+  if (book_iter->is_borrowed()) {
+    return BorrowStatus::NOT_AVAILABLE;
+  }
+
+  try {
+    book_iter->borrow();
+  } catch (std::runtime_error &e) {
+    return BorrowStatus::NOT_AVAILABLE;
+  }
+
+  return BorrowStatus::SUCCESS;
 }

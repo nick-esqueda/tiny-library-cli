@@ -31,7 +31,7 @@ MenuOption fetch_menu_option_input() {
   int choice;
   std::cin >> choice;
   std::cin.ignore();
-  const auto option = static_cast<MenuOption>(choice); // TODO: input validation
+  const auto option = static_cast<MenuOption>(choice);
   return option;
 }
 
@@ -130,7 +130,42 @@ void UserInterface::add_book() {
 }
 
 void UserInterface::borrow_book() {
-  std::cout << "<Feature not implemented>\n";
+  std::cout << "\n#### Borrow a Book ####\n";
+  std::cout << "Make sure you have a book ID with you!\n";
+
+  bool borrow_more = true;
+  while (borrow_more) {
+    std::cout << "\nEnter book ID: ";
+    std::string id_str;
+    std::getline(std::cin, id_str);
+    const int id = std::stoi(id_str);
+
+    const BorrowStatus borrow_status = library.borrow_book(id);
+
+    switch (borrow_status) {
+    case BorrowStatus::SUCCESS:
+      std::cout << "\nBook borrowed successfully - happy reading!\n";
+      std::cout << "\nBorrow another book? (Y/n): ";
+      break;
+    case BorrowStatus::NOT_AVAILABLE:
+      std::cout << "\nThat book is borrowed already. Sorry!\n";
+      std::cout << "\nBorrow a different book? (Y/n): ";
+      break;
+    case BorrowStatus::NOT_FOUND:
+      std::cout << "\nThat ID doesn't match any book.\n";
+      std::cout << "\nTry a different ID? (Y/n): ";
+      break;
+    }
+
+    std::string response;
+    std::getline(std::cin, response);
+    response = response.empty() ? "y" : response; // Default to "y"
+
+    borrow_more = parse_boolean(response);
+  }
+
+  std::cout << "\n#######################\n";
+  prompt_main_menu();
 }
 
 void UserInterface::return_book() {

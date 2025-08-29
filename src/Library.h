@@ -5,6 +5,7 @@
 #ifndef LIBRARY_H
 #define LIBRARY_H
 #include "Book.h"
+#include "BorrowStatus.h"
 
 #include <fstream>
 
@@ -17,13 +18,15 @@ public:
   [[nodiscard]] std::optional<Book>
   search_by_title(const std::string &query) const;
 
-  [[nodiscard]] std::optional<Book> search_by_id(int id) const;
+  [[nodiscard]] std::vector<Book>::iterator search_by_id(int id);
 
   void load_books();
 
   [[nodiscard]] const std::vector<Book> &get_books() const;
 
   void add_book(const std::string &title, const std::string &author);
+
+  BorrowStatus borrow_book(int id);
 };
 
 #endif // LIBRARY_H

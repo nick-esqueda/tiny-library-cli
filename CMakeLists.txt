@@ -15,4 +15,5 @@ add_executable(tiny_library src/main.cpp
         src/UserInterface.cpp
         src/UserInterface.h
         src/MenuOption.h
+        src/BorrowStatus.h
 )
