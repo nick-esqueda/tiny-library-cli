@@ -13,4 +13,6 @@ add_executable(tiny_library src/main.cpp
         src/Library.cpp
         src/Library.h
         src/UserInterface.cpp
-        src/UserInterface.h)
+        src/UserInterface.h
+        src/MenuOption.h
+)

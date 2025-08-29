@@ -3,48 +3,54 @@
 //
 
 #include "UserInterface.h"
-
+#include "MenuOption.h"
 #include "string_utils.h"
-
 #include <iostream>
 
-void UserInterface::start() {
-  library.load_books();
-  int option;
-
-  while (true) {
-    print_menu();
-    std::cout << "\nEnter a menu option: ";
-    std::cin >> option;
-    std::cin.ignore();
-
-    switch (option) {
-    case 1:
-      handle_search();
-      break;
-    case 2:
-      list_books();
-      break;
-    case 3:
-      break;
-    case 4:
-      break;
-    case 5:
-      add_book();
-      break;
-    case 6:
-      std::cout << "Goodbye!\n";
-      return;
-    default:
-      std::cout << "Please choose a valid option.\n";
-    }
-  }
+UserInterface::UserInterface() {
+  handler_map.emplace(MenuOption::SEARCH,
+                      std::function([this] { handle_search(); }));
+  handler_map.emplace(MenuOption::LIST_BOOKS,
+                      std::function([this] { list_books(); }));
+  handler_map.emplace(MenuOption::BORROW_BOOK,
+                      std::function([this] { borrow_book(); }));
+  handler_map.emplace(MenuOption::RETURN_BOOK,
+                      std::function([this] { return_book(); }));
+  handler_map.emplace(MenuOption::ADD_BOOK,
+                      std::function([this] { add_book(); }));
+  handler_map.emplace(MenuOption::EXIT, std::function([this] { exit(); }));
 }
 
-void initiate_main_menu() {
+void prompt_main_menu() {
   std::cout << "\nPress enter for main menu...";
   std::string _;
   std::getline(std::cin, _);
+}
+
+MenuOption fetch_menu_option_input() {
+  int choice;
+  std::cin >> choice;
+  std::cin.ignore();
+  const auto option = static_cast<MenuOption>(choice); // TODO: input validation
+  return option;
+}
+
+void UserInterface::start() {
+  library.load_books();
+  MenuOption option;
+
+  while (option != MenuOption::EXIT) {
+    print_menu();
+
+    std::cout << "\nEnter a menu option: ";
+    option = fetch_menu_option_input();
+
+    try {
+      handler_map.at(option)();
+    } catch (const std::out_of_range &e) {
+      std::cout << "Please choose a valid option.\n";
+    }
+  }
 }
 
 void UserInterface::print_menu() {
@@ -80,7 +86,7 @@ void UserInterface::handle_search() const {
     }
   }
 
-  initiate_main_menu();
+  prompt_main_menu();
 }
 
 void UserInterface::list_books() const {
@@ -89,7 +95,7 @@ void UserInterface::list_books() const {
     std::cout << book.to_string() << std::endl;
   }
   std::cout << "#######################\n";
-  initiate_main_menu();
+  prompt_main_menu();
 }
 
 void UserInterface::add_book() {
@@ -120,5 +126,15 @@ void UserInterface::add_book() {
   }
 
   std::cout << "\n####################\n";
-  initiate_main_menu();
+  prompt_main_menu();
 }
+
+void UserInterface::borrow_book() {
+  std::cout << "<Feature not implemented>\n";
+}
+
+void UserInterface::return_book() {
+  std::cout << "<Feature not implemented>\n";
+}
+
+void UserInterface::exit() const { std::cout << "Goodbye!\n"; }

@@ -5,11 +5,16 @@
 #ifndef USERINTERFACE_H
 #define USERINTERFACE_H
 #include "Library.h"
+#include "MenuOption.h"
+#include <map>
 
 class UserInterface {
   Library library;
+  std::unordered_map<MenuOption, std::function<void()>> handler_map;
 
 public:
+  UserInterface();
+
   void start();
 
   static void print_menu();
@@ -19,6 +24,12 @@ public:
   void list_books() const;
 
   void add_book();
+
+  void borrow_book();
+
+  void return_book();
+
+  void exit() const;
 };
 
 #endif // USERINTERFACE_H
