@@ -30,3 +30,7 @@ std::string Book::to_string() const {
   return std::format("Book(id={}, title='{}', author='{}', is_borrowed={})",
                      m_id, m_title, m_author, m_is_borrowed);
 }
+
+std::string Book::to_csv() const {
+  return std::format("{},{},{},{}", m_id, m_title, m_author, m_is_borrowed);
+}

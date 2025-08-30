@@ -11,6 +11,8 @@ void read_file();
 
 void append_to_file(const std::string &line);
 
+void write_lines_to_file(const std::vector<std::string> &lines);
+
 std::string search_in_file(const std::string &query);
 
 void for_each_file_line(const std::function<void(std::string)> &fn);

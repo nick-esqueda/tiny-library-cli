@@ -29,7 +29,7 @@ public:
 
   void return_book();
 
-  void exit() const;
+  void save_and_exit();
 };
 
 #endif // USERINTERFACE_H

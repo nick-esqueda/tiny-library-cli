@@ -27,6 +27,8 @@ public:
   void add_book(const std::string &title, const std::string &author);
 
   BorrowStatus borrow_book(int id);
+
+  void save_books();
 };
 
 #endif // LIBRARY_H

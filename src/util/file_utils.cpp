@@ -33,6 +33,20 @@ void append_to_file(const std::string &line) {
   std::cout << "Done writing to file" << std::endl;
 }
 
+void write_lines_to_file(const std::vector<std::string> &lines) {
+  std::ofstream file("../test.csv");
+
+  if (!file.is_open()) {
+    throw std::runtime_error("Error: Could not open file");
+  }
+
+  for (const std::string &line : lines) {
+    file << line << "\n";
+  }
+
+  file.close();
+}
+
 std::string search_in_file(const std::string &query) {
   std::ifstream file("../test.csv");
 

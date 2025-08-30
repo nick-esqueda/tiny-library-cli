@@ -40,6 +40,13 @@ void Library::load_books() {
   });
 }
 
+void Library::save_books() {
+  std::vector<std::string> book_csvs(books.size());
+  std::transform(books.begin(), books.end(), book_csvs.begin(),
+                 [](const Book &book) { return book.to_csv(); });
+  write_lines_to_file(book_csvs);
+}
+
 void Library::add_book(const std::string &title, const std::string &author) {
   const Book last_book = books.at(books.size() - 1);
   const int id = last_book.m_id + 1;

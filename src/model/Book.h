@@ -23,6 +23,8 @@ public:
   [[nodiscard]] bool is_borrowed() const;
 
   [[nodiscard]] std::string to_string() const;
+
+  [[nodiscard]] std::string to_csv() const;
 };
 
 #endif // BOOK_H

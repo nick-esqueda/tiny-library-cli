@@ -18,7 +18,7 @@ UserInterface::UserInterface() {
                       std::function([this] { return_book(); }));
   handler_map.emplace(MenuOption::ADD_BOOK,
                       std::function([this] { add_book(); }));
-  handler_map.emplace(MenuOption::EXIT, std::function([this] { exit(); }));
+  handler_map.emplace(MenuOption::EXIT, std::function([this] { save_and_exit(); }));
 }
 
 void prompt_main_menu() {
@@ -172,4 +172,7 @@ void UserInterface::return_book() {
   std::cout << "<Feature not implemented>\n";
 }
 
-void UserInterface::exit() const { std::cout << "Goodbye!\n"; }
+void UserInterface::save_and_exit() {
+  library.save_books();
+  std::cout << "Goodbye!\n";
+}
