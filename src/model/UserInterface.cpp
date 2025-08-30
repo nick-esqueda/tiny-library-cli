@@ -3,8 +3,8 @@
 //
 
 #include "UserInterface.h"
+#include "../util/string_utils.h"
 #include "MenuOption.h"
-#include "string_utils.h"
 #include <iostream>
 
 UserInterface::UserInterface() {

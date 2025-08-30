@@ -3,9 +3,10 @@
 //
 
 #include "Library.h"
+#include "../util/file_utils.h"
+#include "../util/string_utils.h"
+#include "Book.h"
 #include "BorrowStatus.h"
-#include "file_utils.h"
-#include "string_utils.h"
 #include <iostream>
 #include <valarray>
 

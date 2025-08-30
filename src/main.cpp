@@ -1,4 +1,4 @@
-#include "UserInterface.h"
+#include "model/UserInterface.h"
 
 int main() {
   UserInterface ui;
