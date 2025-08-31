@@ -7,6 +7,8 @@
 #include "../util/string_utils.h"
 #include "Book.h"
 #include "BorrowStatus.h"
+#include "ReturnStatus.h"
+
 #include <iostream>
 #include <valarray>
 
@@ -70,4 +72,23 @@ BorrowStatus Library::borrow_book(const int id) {
   }
 
   return BorrowStatus::SUCCESS;
+}
+
+ReturnStatus Library::return_book(const int id) {
+  const auto book_iter = search_by_id(id);
+
+  if (book_iter == books.end()) {
+    return ReturnStatus::NOT_FOUND;
+  }
+  if (!book_iter->is_borrowed()) {
+    return ReturnStatus::ALREADY_RETURNED;
+  }
+
+  try {
+    book_iter->return_book();
+  } catch (std::runtime_error &e) {
+    return ReturnStatus::ALREADY_RETURNED;
+  }
+
+  return ReturnStatus::SUCCESS;
 }

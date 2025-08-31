@@ -169,7 +169,42 @@ void UserInterface::borrow_book() {
 }
 
 void UserInterface::return_book() {
-  std::cout << "<Feature not implemented>\n";
+  std::cout << "\n#### Return a Book ####\n";
+  std::cout << "Make sure you have a book ID with you!\n";
+
+  bool return_more = true;
+  while (return_more) {
+    std::cout << "\nEnter book ID: ";
+    std::string id_str;
+    std::getline(std::cin, id_str);
+    const int id = std::stoi(id_str);
+
+    const ReturnStatus return_status = library.return_book(id);
+
+    switch (return_status) {
+    case ReturnStatus::SUCCESS:
+      std::cout << "\nBook returned successfully - thank you!\n";
+      std::cout << "\nReturn another book? (Y/n): ";
+      break;
+    case ReturnStatus::ALREADY_RETURNED:
+      std::cout << "\nThat book was already returned.\n";
+      std::cout << "\nReturn a different book? (Y/n): ";
+      break;
+    case ReturnStatus::NOT_FOUND:
+      std::cout << "\nThat ID doesn't match any book.\n";
+      std::cout << "\nTry a different ID? (Y/n): ";
+      break;
+    }
+
+    std::string response;
+    std::getline(std::cin, response);
+    response = response.empty() ? "y" : response; // Default to "y"
+
+    return_more = parse_boolean(response);
+  }
+
+  std::cout << "\n#######################\n";
+  prompt_main_menu();
 }
 
 void UserInterface::save_and_exit() {

@@ -1,8 +1,5 @@
 # TODO List
 
-- Implement `return_book()`
-- Implement `exit()`
-  - Implement save functionality within `exit()`
 - User input validation
 - Create a function to manage UI loop logic (Y/N from input) for every menu option
 - Consolidate `prompt_main_menu()` usage into one place

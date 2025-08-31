@@ -5,10 +5,6 @@
 #ifndef BORROWSTATUS_H
 #define BORROWSTATUS_H
 
-enum class BorrowStatus {
-  SUCCESS,
-  NOT_FOUND,
-  NOT_AVAILABLE
-};
+enum class BorrowStatus { SUCCESS, NOT_FOUND, NOT_AVAILABLE };
 
-#endif //BORROWSTATUS_H
+#endif // BORROWSTATUS_H

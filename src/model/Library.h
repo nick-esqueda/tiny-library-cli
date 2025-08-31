@@ -6,6 +6,7 @@
 #define LIBRARY_H
 #include "Book.h"
 #include "BorrowStatus.h"
+#include "ReturnStatus.h"
 
 #include <fstream>
 
@@ -27,6 +28,8 @@ public:
   void add_book(const std::string &title, const std::string &author);
 
   BorrowStatus borrow_book(int id);
+
+  ReturnStatus return_book(int id);
 
   void save_books();
 };
