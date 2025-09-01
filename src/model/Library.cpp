@@ -16,17 +16,18 @@ const std::vector<Book> &Library::get_books() const { return books; }
 
 [[nodiscard]] std::optional<Book>
 Library::search_by_title(const std::string &query) const {
-  for (const Book &book : books) {
-    if (book.m_title == query) {
-      return book;
-    }
+  const auto books_it = std::ranges::find_if(
+      books, [query](const Book &book) { return book.m_title == query; });
+
+  if (books_it == books.end()) {
+    return std::nullopt;
   }
-  return std::nullopt;
+  return *books_it;
 }
 
 [[nodiscard]] std::vector<Book>::iterator Library::search_by_id(const int id) {
-  return std::find_if(books.begin(), books.end(),
-                      [id](const Book &book) { return book.m_id == id; });
+  return std::ranges::find_if(
+      books, [id](const Book &book) { return book.m_id == id; });
 }
 
 void Library::load_books() {
@@ -44,8 +45,8 @@ void Library::load_books() {
 
 void Library::save_books() {
   std::vector<std::string> book_csvs(books.size());
-  std::transform(books.begin(), books.end(), book_csvs.begin(),
-                 [](const Book &book) { return book.to_csv(); });
+  std::ranges::transform(books, book_csvs.begin(),
+                         [](const Book &book) { return book.to_csv(); });
   write_lines_to_file(book_csvs);
 }
 
