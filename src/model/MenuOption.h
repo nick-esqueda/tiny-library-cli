@@ -11,7 +11,7 @@ enum class MenuOption {
   BORROW_BOOK,
   RETURN_BOOK,
   ADD_BOOK,
-  EXIT,
+  SAVE_AND_EXIT,
 };
 
 #endif // MENUOPTION_H

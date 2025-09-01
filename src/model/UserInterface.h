@@ -12,6 +12,14 @@ class UserInterface {
   Library library;
   std::unordered_map<MenuOption, std::function<void()>> handler_map;
 
+  static void prompt_main_menu();
+
+  static MenuOption fetch_option_from_user();
+
+  static void loop_interaction(const std::string &loop_prompt,
+                               const std::string &default_response,
+                               const std::function<void()> &interaction);
+
 public:
   UserInterface();
 

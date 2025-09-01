@@ -18,16 +18,17 @@ UserInterface::UserInterface() {
                       std::function([this] { return_book(); }));
   handler_map.emplace(MenuOption::ADD_BOOK,
                       std::function([this] { add_book(); }));
-  handler_map.emplace(MenuOption::EXIT, std::function([this] { save_and_exit(); }));
+  handler_map.emplace(MenuOption::SAVE_AND_EXIT,
+                      std::function([this] { save_and_exit(); }));
 }
 
-void prompt_main_menu() {
+void UserInterface::prompt_main_menu() {
   std::cout << "\nPress enter for main menu...";
   std::string _;
   std::getline(std::cin, _);
 }
 
-MenuOption fetch_menu_option_input() {
+MenuOption UserInterface::fetch_option_from_user() {
   int choice;
   std::cin >> choice;
   std::cin.ignore();
@@ -35,15 +36,34 @@ MenuOption fetch_menu_option_input() {
   return option;
 }
 
+void UserInterface::loop_interaction(const std::string &loop_prompt,
+                                     const std::string &default_response,
+                                     const std::function<void()> &interaction) {
+  bool repeat = true;
+  while (repeat) {
+    interaction();
+
+    std::cout << loop_prompt;
+
+    std::string response;
+    std::getline(std::cin, response);
+    response = response.empty() ? default_response : response;
+
+    repeat = parse_boolean(response);
+  }
+
+  std::cout << "\n########################################\n";
+}
+
 void UserInterface::start() {
   library.load_books();
   MenuOption option;
 
-  while (option != MenuOption::EXIT) {
+  while (option != MenuOption::SAVE_AND_EXIT) {
     print_menu();
 
     std::cout << "\nEnter a menu option: ";
-    option = fetch_menu_option_input();
+    option = fetch_option_from_user();
 
     try {
       handler_map.at(option)();
@@ -64,27 +84,22 @@ void UserInterface::print_menu() {
 }
 
 void UserInterface::handle_search() const {
-  bool retry(true);
+  std::cout << "\n#### Book Search ####\n";
 
-  while (retry) {
+  loop_interaction("\nSearch again? (Y/n): ", "y", [this]() {
     std::string query;
-    std::cout << "Enter a title to search: ";
+    std::cout << "\nEnter a title to search: ";
     std::getline(std::cin, query);
 
     const auto book = library.search_by_title(query);
 
     if (book.has_value()) {
       std::cout << "Found book: ";
-      std::cout << book->to_string() << std::endl;
+      std::cout << book->to_string() << "\n";
     } else {
-      std::string response;
-      std::cout << "Couldn't find '" << query << "'. Search again? (Y/n): ";
-      std::getline(std::cin, response);
-
-      response = response.empty() ? "y" : response; // Default to "y"
-      retry = parse_boolean(response);
+      std::cout << "Couldn't find \"" << query << "\".\n";
     }
-  }
+  });
 
   prompt_main_menu();
 }
@@ -103,8 +118,7 @@ void UserInterface::add_book() {
   std::cout << "Please enter the following book details to add it to the "
                "library.\n\n";
 
-  bool add_more = true;
-  while (add_more) {
+  loop_interaction("\nAdd another one? (y/N): ", "n", [this]() {
     std::string title;
     std::cout << "Title: ";
     std::getline(std::cin, title);
@@ -116,16 +130,8 @@ void UserInterface::add_book() {
     library.add_book(title, author);
 
     std::cout << "\nBook added successfully!\n";
-    std::cout << "\nAdd another one? (y/N): ";
+  });
 
-    std::string response;
-    std::getline(std::cin, response);
-    response = response.empty() ? "n" : response; // Default to "n"
-
-    add_more = parse_boolean(response);
-  }
-
-  std::cout << "\n####################\n";
   prompt_main_menu();
 }
 
@@ -133,8 +139,7 @@ void UserInterface::borrow_book() {
   std::cout << "\n#### Borrow a Book ####\n";
   std::cout << "Make sure you have a book ID with you!\n";
 
-  bool borrow_more = true;
-  while (borrow_more) {
+  loop_interaction("\nBorrow another book? (Y/n): ", "y", [this]() {
     std::cout << "\nEnter book ID: ";
     std::string id_str;
     std::getline(std::cin, id_str);
@@ -145,35 +150,22 @@ void UserInterface::borrow_book() {
     switch (borrow_status) {
     case BorrowStatus::SUCCESS:
       std::cout << "\nBook borrowed successfully - happy reading!\n";
-      std::cout << "\nBorrow another book? (Y/n): ";
       break;
     case BorrowStatus::NOT_AVAILABLE:
       std::cout << "\nThat book is borrowed already. Sorry!\n";
-      std::cout << "\nBorrow a different book? (Y/n): ";
       break;
     case BorrowStatus::NOT_FOUND:
       std::cout << "\nThat ID doesn't match any book.\n";
-      std::cout << "\nTry a different ID? (Y/n): ";
       break;
     }
-
-    std::string response;
-    std::getline(std::cin, response);
-    response = response.empty() ? "y" : response; // Default to "y"
-
-    borrow_more = parse_boolean(response);
-  }
-
-  std::cout << "\n#######################\n";
-  prompt_main_menu();
+  });
 }
 
 void UserInterface::return_book() {
   std::cout << "\n#### Return a Book ####\n";
   std::cout << "Make sure you have a book ID with you!\n";
 
-  bool return_more = true;
-  while (return_more) {
+  loop_interaction("\nReturn another book? (Y/n): ", "y", [this]() {
     std::cout << "\nEnter book ID: ";
     std::string id_str;
     std::getline(std::cin, id_str);
@@ -184,27 +176,15 @@ void UserInterface::return_book() {
     switch (return_status) {
     case ReturnStatus::SUCCESS:
       std::cout << "\nBook returned successfully - thank you!\n";
-      std::cout << "\nReturn another book? (Y/n): ";
       break;
     case ReturnStatus::ALREADY_RETURNED:
       std::cout << "\nThat book was already returned.\n";
-      std::cout << "\nReturn a different book? (Y/n): ";
       break;
     case ReturnStatus::NOT_FOUND:
       std::cout << "\nThat ID doesn't match any book.\n";
-      std::cout << "\nTry a different ID? (Y/n): ";
       break;
     }
-
-    std::string response;
-    std::getline(std::cin, response);
-    response = response.empty() ? "y" : response; // Default to "y"
-
-    return_more = parse_boolean(response);
-  }
-
-  std::cout << "\n#######################\n";
-  prompt_main_menu();
+  });
 }
 
 void UserInterface::save_and_exit() {
