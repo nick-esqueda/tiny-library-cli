@@ -15,11 +15,11 @@
 class Library {
   std::vector<Book> books;
 
-  [[nodiscard]] std::vector<Book>::iterator search_by_id(int id);
+  [[nodiscard]] std::vector<Book>::iterator find_by_id(int id);
 
 public:
   [[nodiscard]] std::optional<Book>
-  search_by_title(const std::string &query) const;
+  find_by_title(const std::string &query) const;
 
   void load_books();
 

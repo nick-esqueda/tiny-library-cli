@@ -86,14 +86,12 @@ void UserInterface::print_menu() {
 void UserInterface::handle_search() const {
   std::cout << "\n#### Book Search ####\n";
 
-  loop_interaction("\nSearch again? (Y/n): ", "y", [this]() {
+  loop_interaction("\nSearch again? (Y/n): ", "y", [this] {
     std::string query;
     std::cout << "\nEnter a title to search: ";
     std::getline(std::cin, query);
 
-    const auto book = library.search_by_title(query);
-
-    if (book.has_value()) {
+    if (const auto book = library.find_by_title(query); book.has_value()) {
       std::cout << "Found book: ";
       std::cout << book->to_string() << "\n";
     } else {
@@ -118,7 +116,7 @@ void UserInterface::add_book() {
   std::cout << "Please enter the following book details to add it to the "
                "library.\n\n";
 
-  loop_interaction("\nAdd another one? (y/N): ", "n", [this]() {
+  loop_interaction("\nAdd another one? (y/N): ", "n", [this] {
     std::string title;
     std::cout << "Title: ";
     std::getline(std::cin, title);
@@ -139,15 +137,13 @@ void UserInterface::borrow_book() {
   std::cout << "\n#### Borrow a Book ####\n";
   std::cout << "Make sure you have a book ID with you!\n";
 
-  loop_interaction("\nBorrow another book? (Y/n): ", "y", [this]() {
+  loop_interaction("\nBorrow another book? (Y/n): ", "y", [this] {
     std::cout << "\nEnter book ID: ";
     std::string id_str;
     std::getline(std::cin, id_str);
     const int id = std::stoi(id_str);
 
-    const BorrowStatus borrow_status = library.borrow_book(id);
-
-    switch (borrow_status) {
+    switch (library.borrow_book(id)) {
     case BorrowStatus::SUCCESS:
       std::cout << "\nBook borrowed successfully - happy reading!\n";
       break;
@@ -165,15 +161,12 @@ void UserInterface::return_book() {
   std::cout << "\n#### Return a Book ####\n";
   std::cout << "Make sure you have a book ID with you!\n";
 
-  loop_interaction("\nReturn another book? (Y/n): ", "y", [this]() {
+  loop_interaction("\nReturn another book? (Y/n): ", "y", [this] {
     std::cout << "\nEnter book ID: ";
     std::string id_str;
     std::getline(std::cin, id_str);
-    const int id = std::stoi(id_str);
 
-    const ReturnStatus return_status = library.return_book(id);
-
-    switch (return_status) {
+    switch (const int id = std::stoi(id_str); library.return_book(id)) {
     case ReturnStatus::SUCCESS:
       std::cout << "\nBook returned successfully - thank you!\n";
       break;

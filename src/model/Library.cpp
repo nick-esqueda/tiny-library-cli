@@ -15,7 +15,7 @@
 const std::vector<Book> &Library::get_books() const { return books; }
 
 [[nodiscard]] std::optional<Book>
-Library::search_by_title(const std::string &query) const {
+Library::find_by_title(const std::string &query) const {
   const auto books_it = std::ranges::find_if(
       books, [query](const Book &book) { return book.m_title == query; });
 
@@ -25,7 +25,7 @@ Library::search_by_title(const std::string &query) const {
   return *books_it;
 }
 
-[[nodiscard]] std::vector<Book>::iterator Library::search_by_id(const int id) {
+[[nodiscard]] std::vector<Book>::iterator Library::find_by_id(const int id) {
   return std::ranges::find_if(
       books, [id](const Book &book) { return book.m_id == id; });
 }
@@ -57,7 +57,7 @@ void Library::add_book(const std::string &title, const std::string &author) {
 }
 
 BorrowStatus Library::borrow_book(const int id) {
-  const auto book_iter = search_by_id(id);
+  const auto book_iter = find_by_id(id);
 
   if (book_iter == books.end()) {
     return BorrowStatus::NOT_FOUND;
@@ -76,7 +76,7 @@ BorrowStatus Library::borrow_book(const int id) {
 }
 
 ReturnStatus Library::return_book(const int id) {
-  const auto book_iter = search_by_id(id);
+  const auto book_iter = find_by_id(id);
 
   if (book_iter == books.end()) {
     return ReturnStatus::NOT_FOUND;
